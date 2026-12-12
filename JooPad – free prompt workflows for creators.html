@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JooPad – free prompt workflows for creators</title>
+<meta name="description" content="Free prompt workflows for Instagram, YouTube and Facebook creators: hooks, scripts, captions, thumbnails and festival ideas in English, Hindi, Hinglish and regional languages. No sign-up.">
+<meta property="og:title" content="JooPad – free prompt workflows for creators">
+<meta property="og:description" content="Fill a few boxes, copy the prompt into ChatGPT, Gemini or Claude. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4eeff">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4eeff;--ink:#1d1646;--card:#fff;--pink:#d81b6a;--org:#ff8a3d;--mint:#5ce1b9;--lil:#b79cff;--mut:#5b5486;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15112b;--ink:#f3eeff;--card:#231c45;--mut:#b4acd8}}
+:root[data-theme="dark"]{--bg:#15112b;--ink:#f3eeff;--card:#231c45;--mut:#b4acd8}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);font-weight:800}h2{font-size:1.7rem}h3{font-size:1.15rem}
+a{color:inherit}main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{max-width:1000px;margin:0 auto;display:flex;gap:6px;align-items:center;padding:10px 16px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:700;font-size:.92rem}
+nav a:hover,nav a.on{background:var(--ink);color:var(--bg)}
+nav .logo{font:800 1.3rem "Bricolage Grotesque";margin-right:8px;background:var(--pink);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.hero{display:grid;gap:24px;padding:28px 0}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr 1fr;align-items:center}}
+.st{background:var(--card);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px}
+.hero .st{background:var(--mint);color:#1d1646}
+.hl{background:linear-gradient(transparent 60%,var(--org) 60%)}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink)}
+.hero input,.hero select{background:#fff;color:#1d1646}
+textarea{min-height:130px;resize:vertical;font-size:.95rem}
+.btn{display:inline-block;margin-top:12px;padding:10px 18px;font-weight:700;border:3px solid var(--ink);border-radius:12px;background:var(--pink);color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer;text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--lil);color:#1d1646}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips a{padding:6px 12px;border:2px solid var(--ink);border-radius:99px;text-decoration:none;font-weight:700;font-size:.85rem;background:var(--card)}
+.chips a.on{background:var(--lil);color:#1d1646}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.grid a.st{text-decoration:none;display:block}.grid a.st:hover{background:var(--lil);color:#1d1646}
+.tag{font-size:.78rem;font-weight:700;color:var(--mut)}
+.row{display:grid;gap:0 16px}@media(min-width:700px){.row{grid-template-columns:1fr 1fr}}
+.out{margin-top:16px}.out h3{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.out .btn{margin:0;padding:6px 12px;font-size:.85rem}
+.sample{background:var(--card);border-left:6px solid var(--org);padding:12px 16px;border-radius:0 12px 12px 0;white-space:pre-wrap}
+.how li{margin:4px 0}.mut{color:var(--mut)}
+footer{border-top:3px solid var(--ink);padding:20px 16px;text-align:center;font-size:.85rem;color:var(--mut);max-width:1000px;margin:0 auto}
+.blobs{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blobs i{position:absolute;width:42vmax;height:42vmax;border-radius:50%;filter:blur(70px);opacity:.4}
+.blobs i:nth-child(1){background:var(--pink);top:-12vmax;left:-10vmax}
+.blobs i:nth-child(2){background:var(--mint);bottom:-14vmax;right:-8vmax}
+.blobs i:nth-child(3){background:var(--lil);top:30%;left:45%;width:30vmax;height:30vmax}
+main{position:relative;z-index:1}.hero .st{position:relative}
+.stk{position:absolute;top:-20px;right:-10px;font-size:1.8rem;background:var(--card);border:3px solid var(--ink);border-radius:50%;width:54px;height:54px;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.tick{overflow:hidden;border:3px solid var(--ink);border-radius:99px;background:var(--org);color:#1d1646;margin:8px 0 30px;box-shadow:4px 4px 0 var(--ink)}
+.tick div{display:flex;width:max-content}.tick span{padding:8px 20px;font-weight:700;white-space:nowrap}
+#rot{display:inline-block;transition:transform .25s,opacity .25s}#rot.sw{transform:translateY(-.4em);opacity:0}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 22px}
+.lg{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border:3px solid var(--ink);border-radius:99px;background:var(--card);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .2s,background .2s}
+.lg svg{width:26px;height:26px;flex:none}a.lg:hover{background:var(--lil);color:#1d1646;transform:translateY(-3px)}
+.burst{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:50}
+@media(prefers-reduced-motion:no-preference){
+.blobs i{animation:dr 18s ease-in-out infinite alternate}.blobs i:nth-child(2){animation-duration:22s}.blobs i:nth-child(3){animation-duration:26s;animation-direction:alternate-reverse}
+@keyframes dr{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+.hero h1{animation:pop .6s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:translateY(14px) scale(.96);opacity:0}}
+.hero .st{background:linear-gradient(120deg,var(--mint),var(--lil),#ffb3d9,var(--mint));background-size:300% 300%;animation:sh 10s ease infinite}@keyframes sh{50%{background-position:100% 50%}}
+.stk{animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px) rotate(12deg)}}
+.tick div{animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+#app>*,.grid>*{animation:rise .5s ease both}@keyframes rise{from{transform:translateY(18px);opacity:0}}
+#app>:nth-child(2),.grid>:nth-child(2){animation-delay:.07s}#app>:nth-child(3),.grid>:nth-child(3){animation-delay:.14s}#app>:nth-child(4),.grid>:nth-child(4){animation-delay:.21s}.grid>:nth-child(5){animation-delay:.28s}.grid>:nth-child(6){animation-delay:.35s}
+.grid a.st,.btn,.chips a{transition:transform .2s,box-shadow .2s,background .2s}
+.grid a.st:hover{transform:translate(-3px,-5px) rotate(-.8deg);box-shadow:9px 11px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}.chips a:hover{transform:rotate(-3deg) scale(1.06)}
+nav .logo:hover{animation:wig .5s}@keyframes wig{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.burst{animation:bu .8s ease-out forwards}@keyframes bu{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}}
+.out h3{flex-wrap:wrap}.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{white-space:nowrap}
+@media(max-width:700px){.blobs i{animation:none!important;filter:blur(40px)}.blobs i:nth-child(3){display:none}}
+h1:focus{outline:none}
+.ai{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ai .lg{padding:4px 12px 4px 6px;font-size:.85rem;box-shadow:2px 2px 0 var(--ink);cursor:pointer}.ai .lg svg{width:20px;height:20px}
+</style></head><body>
+<header><nav id="nav"></nav></header>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div><main id="app"></main>
+<footer>JooPad is free, with no sign-up. Prompts help you design content; they don’t guarantee views, reach or income.<br>Results vary by AI tool and by your input.<br><a href="#" id="clr">Clear saved entries</a></footer>
+<script>
+const L=["English","Hindi","Hinglish (Hindi in English letters)","Tamil","Telugu","Kannada","Malayalam","Marathi","Bengali","Gujarati","Punjabi","Odia","Urdu"];
+const F={topic:["Topic","t","3 mistakes new reel creators make"],niche:["Niche","t","fitness, food, finance, travel"],audience:["Audience","t","college students in India"],
+tone:["Tone","s",["Friendly","Funny","Bold","Calm","Emotional","Expert"]],lang:["Language","s",L],goal:["Goal","t","more saves, 500 new followers"],
+interests:["Your interests and skills","t","cooking, coding, cricket, budgeting"],
+style:["Visual style","s",["Soft pastel aesthetic","Golden hour film look","Y2K glossy","Minimal studio","Cinematic","Cozy and warm"]],
+subject:["Subject","t","a family of four in matching white outfits"],setting:["Setting","t","terrace at golden hour with fairy lights"],
+ratio:["Format","s",["4:5 Instagram post","9:16 Reel or Story","16:9 YouTube thumbnail","1:1 square"]],
+mood:["Mood","s",["Cozy","Energetic","Aesthetic","Funny","Emotional","Professional"]],
+time:["Greeting","s",["Good morning","Good afternoon","Good evening","Good night"]],
+role:["Role or skill","t","backend engineer, UI designer"],product:["Product or service","t","handmade candles, home tuition"],
+city:["City or area","t","Bengaluru, Indiranagar"],festival:["Festival","s",["Diwali","Holi","Eid","Navratri","Ganesh Chaturthi","Pongal","Onam","Christmas","Independence Day"]],
+platform:["Platform","s",["Instagram","Facebook","YouTube","Captions","Hooks","Content planning"]],need:["What exactly do you need?","t","a caption for my cafe reel"]};
+const G={reels:"Reels",yt:"YouTube",faceless:"Faceless",strategy:"Strategy",small:"Small creators",india:"Indian creators",regional:"Regional",vlog:"Vlog",eng:"Engineers",job:"Job seekers",free:"Freelancers",biz:"Small business",images:"Images",custom:"By your choice"};
+const IM=(a,x="")=>`Create ${a}. Subject: {subject}. Setting: {setting}. ${x}Format: {ratio}. Keep it natural: realistic hands and faces, soft lighting, no text, no watermark. Give me one main image prompt plus 2 variations.`;
+const LG="Write in {lang}.";
+const P=[
+{id:"reels-kit",g:"reels",t:"Instagram Reel kit: hook, 30-second script, caption and call to action",p:"You have a topic but stall at the first line, then the script, then the caption. This runs all four steps in order so one idea becomes a finished reel.",
+st:[["1. Hooks",`Act as a Reels hook writer for {niche} creators. Audience: {audience}. Topic: {topic}. Tone: {tone}. Write 7 hooks under 12 words, each a different pattern (question, mistake, myth, number, story opener, contrast, challenge). Mark the 2 strongest and say why. ${LG}`],
+["2. 30-second script",`Using my favourite hook [paste it here], write a 30-second reel script on {topic} for {audience}. Use a table: Time | On-screen text | Voiceover | Visual. Max 75 spoken words, one idea only, tone {tone}. ${LG}`],
+["3. Caption",`Write 3 captions for a reel on {topic}: short (under 100 characters), story (3 lines), value (bullets). The first line must work alone. Add 5 relevant hashtags only. Tone {tone}. ${LG}`],
+["4. Call to action",`Give 5 calls to action for a reel on {topic} for {audience}: 2 for comments, 1 for saves, 1 for shares, 1 for follows. Natural, not pushy, under 12 words each. ${LG}`]],
+ex:"Hook: “I posted daily for 30 days and learned this the hard way.”\n\n0–3s · On-screen: 30 DAYS, 30 REELS · Voiceover: the hook\n3–12s · Mistake 1: copying trends that don’t fit your niche\n12–22s · Mistake 2: no clear first line · Mistake 3: no call to action\n22–30s · Recap + “Save this for your next reel”\n\nCaption: “30 days taught me more than any course. Which mistake are you making?”\nCTA: “Comment PLAN and I’ll share my template.”"},
+{id:"reels-story",g:"reels",t:"Storytelling reel script: turn a personal moment into a 30-second story",p:"Story reels lose viewers when they start with background. This puts the turning point in the first 3 seconds.",
+tp:`Write a 30-second storytelling reel for a {niche} creator. Story seed: {topic}. Structure: hook with the turning point (0–3s), what happened before (3–12s), the lesson (12–25s), one-line takeaway + CTA for {audience}. Tone {tone}. Under 80 spoken words. ${LG}`,
+ex:"“I almost deleted my page after 12 views.” Then: the setback, the small change, the lesson, a ‘save this’ CTA."},
+{id:"reels-promo",g:"reels",t:"Product promotion reel that helps without sounding like an ad",p:"Direct sales reels get skipped. This frames the product as the answer to one real problem your buyer has.",
+tp:`Write a 30-second promo reel for {product}. Buyer: {audience}. Open with the buyer’s problem, show the product solving it in 2 moments, add one honest limitation, end with a soft CTA. Tone {tone}. Include a shot list. ${LG}`,
+ex:"Problem: “Candles that fade in a week.” Show: burn test, scent notes. Honest note: “Not for tiny rooms.” CTA: “Order link in bio.”"},
+{id:"yt-kit",g:"yt",t:"YouTube video kit: titles, script outline, description and thumbnail ideas",p:"Beginners often film first and package later. This plans the packaging before you film.",
+st:[["1. Titles",`Write 10 YouTube titles for a video on {topic} for {audience} in {niche}. Under 60 characters, honest (no false promises), mixing how-to, list and curiosity styles. Mark the top 3. ${LG}`],
+["2. Script outline",`Create a script outline for a 6-minute video on {topic}: hook (first 15s), promise, 3 sections with talking points and b-roll ideas, recap, CTA. Tone {tone}. ${LG}`],
+["3. Description",`Write a YouTube description for a video on {topic}: 2 lines before “show more”, a chapter list, 3 related keywords used naturally, and one CTA. ${LG}`],
+["4. Thumbnail ideas",`Give 5 thumbnail concepts for “{topic}”: main visual, max 3 words of text, colour contrast, and what emotion each shows. Avoid clutter.`]],
+ex:"Titles: “How I Plan a Week of Reels in 20 Minutes” · “Stop Posting Random Reels”\n\nOutline: Hook (0–15s): “I used to waste Sundays planning.” → Section 1: pick one theme → Section 2: batch 5 hooks → Section 3: schedule → Recap + CTA.\n\nDescription: “A simple weekly planning system for beginner creators.” 00:00 Intro · 00:45 Theme · 02:10 Hooks · 04:00 Schedule\n\nThumbnail: phone + calendar, text “20 MIN”, yellow on dark blue, surprised face."},
+{id:"yt-ideas",g:"yt",t:"Beginner YouTube channel: 10 video ideas you can film with a phone",p:"New channels stall on ‘what do I film first?’. This gives ideas matched to your skills and gear.",
+tp:`I’m starting a {niche} YouTube channel for {audience}. Suggest 10 beginner video ideas I can film with a phone and no studio. For each: working title, why viewers search for it, and difficulty (easy, medium). Order by what to publish first. ${LG}`,
+ex:"1. “5 budget meals under ₹100” · easy · searched by hostel students."},
+{id:"face-kit",g:"faceless",t:"Faceless video workflow: script, visuals, voiceover and caption",p:"Faceless channels need a repeatable system. This gives the same four steps for every video.",
+st:[["1. Script",`Write a faceless short-video script on {topic} for {audience}. Hook, 3 facts, one surprising close. 90 words max, simple spoken language. ${LG}`],
+["2. Visual plan",`For the script above, list scenes: voiceover line | stock footage or image search keywords | on-screen text. 8 scenes max.`],
+["3. Voiceover notes",`Give pacing and tone notes for an AI or human voiceover, with pauses marked. Tone {tone}.`],
+["4. Caption + repeat checklist",`Write a caption with 3 hashtags, then a 6-point checklist I can reuse for every {niche} video.`]],
+ex:"Script: “Why do planes leave white trails? It’s not smoke. Hot engine air meets freezing sky and turns to ice crystals.”\n\nScene 1 · “Why do planes leave white trails?” · keywords: jet contrail sky · text: CONTRAILS\nScene 2 · “It’s not smoke.” · keywords: engine close up · text: NOT SMOKE\nScene 3 · “Hot air meets freezing sky.” · keywords: ice crystals clouds · text: ICE\n\nVoiceover: calm, curious, short pauses after each question."},
+{id:"strat-niche",g:"strategy",t:"Pick a content niche: shortlist, test and decide",p:"Choosing a niche on gut feeling leads to quitting early. This compares options against your skills and goal.",
+tp:`My interests and skills: {interests}. Goal: {goal}. Audience I’d like: {audience}. Suggest 5 niche options. For each: audience pain point, 3 content pillars, how I’d earn, effort level. Then give a 2-week test plan to compare the top 2. ${LG}`,
+ex:"Niche: ‘budget cooking for hostel students’. Pillars: 10-minute meals, grocery hacks, myth-busting."},
+{id:"strat-audience",g:"strategy",t:"Audience research: what your viewers worry about, search and ask",p:"Guessing what people want wastes posts. This surfaces real questions to turn into content.",
+tp:`Act as a researcher for {niche} creators. For {audience}, list 10 common worries, 10 questions they ask, 10 search phrases, and the objections that stop them following. Group by theme and suggest one content idea per theme. ${LG}`,
+ex:"Worry: “I have no time to edit.” Idea: a 15-minute edit workflow reel."},
+{id:"small-repurpose",g:"small",t:"Repurpose one video into 5 pieces of content",p:"Posting consistently is hard when every post starts from zero. This multiplies one idea.",
+tp:`Take this video topic: {topic} ({niche}). Turn it into: 1 reel script, 1 carousel outline (7 slides), 1 story poll, 1 quote post, 1 community question that invites comments. Keep each distinct. ${LG}`,
+ex:"Carousel slide 1: “Stop doing this on day one.” Poll: “Which mistake did you make?”"},
+{id:"in-festival",g:"india",t:"Festival campaign for Indian audiences: 5 content ideas",p:"Festival posts look the same every year. This finds angles tied to your niche and city.",
+tp:`Plan a {festival} content campaign for a {niche} creator or business in {city}. Goal: {goal}. Give 5 ideas (reel, carousel, story, offer, community post), each with a hook, a local touch, and best time to post. Avoid stereotypes. ${LG}`,
+ex:"Diwali · Bengaluru bakery: “Mithai vs cake: what Bengaluru is ordering”."},
+{id:"in-local",g:"india",t:"Local business promotion for Instagram: offers, reel ideas and captions",p:"Local shops post random photos. This ties posts to what neighbours search and need.",
+tp:`Create a 7-day Instagram plan for {product} in {city}, for {audience}. Each day: post type, idea, caption, and a call to action such as call, WhatsApp or visit. Include 1 offer idea and 1 customer-story idea. ${LG}`,
+ex:"Day 2: reel of the morning rush · CTA: “WhatsApp to reserve”."},
+{id:"in-hinglish",g:"india",t:"Hinglish reel script that sounds like real conversation",p:"Translated scripts sound stiff. This writes the way people talk.",
+tp:`Write a 30-second reel script in natural Hinglish (Hindi in English letters) about {topic} for {niche}. Short sentences, everyday words, tone {tone}. Add 3 hook options and a caption.`,
+ex:"Hook: “Bhai, ye galti mat karna pehli reel mein.”"},
+{id:"reg-native",g:"regional",t:"Regional language content: write natively, not translated",p:"Machine-translated captions miss idioms. This asks the AI to think in your language.",
+tp:`Write a reel hook, 30-second script and caption about {topic} for {niche}, natively in {lang}, using everyday spoken words and local idioms, not a word-for-word translation. Tone {tone}. Add an English meaning line under each section so I can check it.`,
+ex:"Check the English meaning lines, then have a native speaker review before posting."},
+{id:"fam",g:"images",t:"Aesthetic family picture prompt",p:"Family images come out stiff or distorted. This describes poses, light and details clearly.",tp:IM("an aesthetic family portrait","Style: {style}. "),ex:"Four people in white on a terrace, warm string lights, laughing mid-hug, 4:5."},
+{id:"vlog",g:"vlog",t:"Social media vlog: shot list, script and captions",p:"Vlogs ramble without a plan. This sets the shots, voiceover and a caption.",
+tp:`Plan a 60-second {niche} vlog about {topic}. Give a shot list (8 shots), short voiceover lines, on-screen text, music mood, and 2 captions. Tone {tone}. ${LG}`,ex:"Shot 1: alarm + coffee pour · VO: “Day in my life as a student creator.”"},
+{id:"funny",g:"images",t:"Funny picture prompt",p:"Humour fails when the scene is vague. This sets a clear, simple joke.",tp:IM("a funny, shareable picture","Mood: {mood}. Style: {style}. "),ex:"A cat in a tiny office chair on a video call, deadpan, 1:1."},
+{id:"wishes",g:"images",t:"Good morning, evening and night wish images",p:"Wish images look generic. This gives a fresh look and a short original line.",
+tp:`Create a ${"{time}"} wish image for social media. Visual style: {style}. Format: {ratio}. Also write a 2-line original wish in {lang}, no clichés. Leave space for text.`,ex:"Soft sunrise over tea cups · “Slow morning, kind day.”"},
+{id:"eng",g:"eng",t:"Engineer content: explain a concept in a carousel",p:"Technical posts are dense. This turns a concept into 7 simple slides.",
+tp:`Explain {topic} to {audience} as a 7-slide carousel: hook, problem, simple analogy, 3 steps, takeaway. Max 25 words per slide, visual idea for each slide. ${LG}`,ex:"Slide 2: “APIs are waiters.” Visual: kitchen diagram."},
+{id:"job",g:"job",t:"Job seeker: open-to-work post and profile content",p:"‘Open to work’ posts get ignored. This highlights your proof of skill.",
+tp:`I’m a {role} seeking work in {city}. Write a LinkedIn or Instagram post (under 120 words), a 3-line headline, and 3 post ideas showing my skills. Tone {tone}. Don’t exaggerate. ${LG}`,ex:"Headline: “Backend engineer · APIs, SQL · Bengaluru”."},
+{id:"free",g:"free",t:"Freelancer portfolio post and client pitch",p:"Freelancers list services instead of results. This shows the outcome first.",
+tp:`I’m a freelance {role}. Client type: {audience}. Write a portfolio post with a before/after story, a 5-line pitch message, and a 3-post content plan. Tone {tone}. ${LG}`,ex:"Pitch: “I saw your page… here’s one fix that could help.”"},
+{id:"biz",g:"biz",t:"Small business: aesthetic product photo prompt",p:"Phone product photos look flat. This creates a styled scene to match your brand.",tp:IM("a product photo of {product}","Style: {style}. "),ex:"Candle on marble tray, window light, dried flowers, 4:5."},
+{id:"baby",g:"images",t:"Cute baby picture prompt",p:"Baby images turn uncanny. This keeps expressions and details natural. Make a fictional baby, not a real child’s likeness.",tp:IM("an illustrated, fictional cute baby picture","Style: {style}. "),ex:"Baby in a knit hat on a cream blanket, soft window light."},
+{id:"anime",g:"images",t:"Anime illustration prompt",p:"Anime outputs look generic. This sets a mood, framing and colour palette.",tp:IM("an anime-style illustration","Mood: {mood}. Original character, not an existing franchise. "),ex:"A girl on a rooftop at dusk, wind in her scarf, 9:16."},
+{id:"reels-rewrite",g:"reels",t:"Fix a weak hook: rewrite it six ways",p:"Your idea is good but the first line is flat. This rewrites it in six proven patterns and picks a winner.",
+tp:`Here is my current reel hook: [paste it here]. Topic: {topic}. Audience: {audience}. Rewrite it 6 ways (question, number, mistake, myth, contrast, story opener), each under 12 words. Pick the strongest and explain why in one line. Tone {tone}. ${LG}`,
+ex:"Weak: “Tips for better reels.”\nBetter: “Your reels flop for one boring reason.”\nBetter: “3 reel mistakes I stopped making.”\nWinner: the first, because it opens a curiosity gap."},
+{id:"yt-shorts",g:"yt",t:"YouTube Shorts script: 45 seconds, built to loop",p:"Shorts get swiped in two seconds. This writes a tight script whose last line leads back into the first.",
+tp:`Write a 45-second YouTube Short on {topic} for {audience} in {niche}. Give: a hook (0–2s), 3 fast beats with on-screen text, and a final line that flows back into the hook so it loops. Under 100 spoken words. Add a title under 50 characters. Tone {tone}. ${LG}`,
+ex:"Hook: “Nobody tells you this about editing.”\nBeats: cut dead air · match cuts to beats · captions on key words.\nLoop line: “…and that’s what nobody tells you about editing.”"},
+{id:"img-thumb",g:"images",t:"YouTube thumbnail image prompt",p:"Thumbnails fail when they’re cluttered. This asks for one clear subject, strong contrast and space for 3 words.",tp:IM("a YouTube thumbnail background","Style: {style}. Mood: {mood}. Leave clear space on one side for 3 words of text. "),ex:"A creator pointing at a glowing phone, bright yellow background, big empty space on the right, 16:9."},
+{id:"custom",g:"custom",t:"Prompt builder: make your own prompt in 5 steps",p:"Your need doesn’t fit a ready template. Answer a few questions and get a clean prompt.",
+tp:`Act as a {platform} specialist. Need: {need}. Audience: {audience}. Goal: {goal}. Mood: {mood}. Tone: {tone}. Give 3 options, short rationale for each, and one next step. ${LG}`,ex:"3 caption options for a cafe reel, with a reason for each."}];
+const keys=t=>[...new Set([...t.matchAll(/\{(\w+)\}/g)].map(m=>m[1]))];
+const tpls=p=>p.st?p.st.map(s=>s[1]):[p.tp];
+const V={};let outs=[];try{Object.assign(V,JSON.parse(localStorage.getItem("joopad")||"{}"))}catch(e){}
+const fill=t=>t.replace(/\{(\w+)\}/g,(m,k)=>(V[k]||"").trim()||`[${F[k][0]}]`);
+const app=document.getElementById("app");
+function fld(k){const[l,ty,x]=F[k];if(ty=="s"){if(!V[k])V[k]=x[0];return`<label>${l}<select data-k="${k}">${x.map(o=>`<option${V[k]==o?" selected":""}>${o}</option>`).join("")}</select></label>`}
+return`<label>${l}<input data-k="${k}" value="${(V[k]||"").replace(/"/g,"&quot;")}" placeholder="e.g. ${x}"></label>`}
+const out=(h,t)=>{const i=outs.push({tpl:t})-1;return`<div class="out"><h3>${h}<span class="acts"><button class="btn alt" data-copy="${i}">Copy</button><button class="btn alt" data-wa="${i}">WhatsApp</button></span></h3><textarea readonly data-o="${i}" aria-label="${h.replace(/"/g,"")}"></textarea>${ai(i)}</div>`};
+function upd(){outs.forEach((o,i)=>{const e=app.querySelector(`[data-o="${i}"]`);if(e)e.value=fill(o.tpl)})}
+function how(ks){return`<h2>How to fill the placeholders</h2><ul class="how">${ks.map(k=>`<li><b>${F[k][0]}:</b> ${F[k][1]=="s"?"choose one from the list.":"type something specific, like “"+F[k][2]+"”."}</li>`).join("")}</ul><p class="mut">Anything left empty shows as [Placeholder] in the prompt, so you can also fill it inside your AI tool.</p>`}
+const card=p=>`<a class="st" href="#/p/${p.id}"><span class="tag">${G[p.g]}${p.st?" · full workflow":""}</span><h3>${p.t}</h3><span class="mut">${p.p}</span></a>`;
+const chips=c=>`<div class="chips"><a href="#/lib" class="${c?"":"on"}">All</a>${Object.keys(G).map(g=>`<a href="#/lib/${g}" class="${c==g?"on":""}">${G[g]}</a>`).join("")}</div>`;
+function planner(){const D=[["Mon","Teach","A 3-step guide to one beginner problem in {niche}","Beginners in {niche} get this wrong on day one."],["Tue","Story","A short story about your first mistake in {niche}","I almost quit {niche} because of this."],["Wed","Behind the scenes","How you plan or make one piece of content","Here’s exactly how I make one post, start to finish."],["Thu","Myth-buster","One myth {audience} believe about {niche}","Stop believing this about {niche}."],["Fri","Value or offer","A tool, template or offer that helps {audience} reach {goal}","This saves {audience} an hour a week."],["Sat","Trend or festival","Link a current trend or festival to {niche}","What {niche} looks like this festive season."],["Sun","Recap and Q&A","Answer the question you got most this week","You asked, so here’s the honest answer."]];
+return`<h1>Weekly content planner</h1><p class="mut">Seven days of formats, ideas, hooks and a ready prompt for each. Fill the form once; every day updates.</p><div class="st row">${["niche","audience","goal","tone","lang"].map(fld).join("")}</div>`+D.map(d=>`<div class="st" style="margin-top:16px"><h3>${d[0]} · ${d[1]}</h3><p><b>Idea:</b> <span data-t="${d[2]}"></span><br><b>Hook:</b> <span data-t="${d[3]}"></span></p>${out("Prompt for "+d[0],`Write a ${d[1]} reel script for {niche} creators. Idea: ${d[2]}. Open with this hook or a better one: “${d[3]}”. Audience: {audience}. Goal: {goal}. Tone {tone}. 30 seconds, with a CTA and caption. ${LG}`)}</div>`).join("")}
+function route(){outs=[];const h=location.hash.slice(2).split("/"),r=h[0]||"home";
+document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#/"+r||a.getAttribute("href")=="#/"+h.slice(0,2).join("/")));window.scrollTo(0,0);let s="";
+if(r=="home")s=`<section class="hero"><div><h1>Finish the reel, not just the <span class="hl" id="rot">hook</span>.</h1><p>Free prompt workflows for creators. Fill a few boxes, copy the result into ChatGPT, Gemini or any AI tool. No sign-up, ever.</p></div><div class="st"><span class="stk">✨</span><h3>Start a reel kit</h3><label>What’s your reel about?<input id="q" placeholder="e.g. 3 mistakes new reel creators make"></label><label>Language<select id="ql">${L.map(l=>`<option>${l}</option>`).join("")}</select></label><button class="btn" id="go">Build my kit</button></div></section>
+${plat()}${tools()}<div class="tick" aria-hidden="true"><div>${T+T}</div></div><h2>Four ways to work</h2><div class="grid"><a class="st" href="#/lib/reels"><h3>Reels prompts</h3><span class="mut">Hooks, scripts, captions, CTAs.</span></a><a class="st" href="#/lib/yt"><h3>YouTube prompts</h3><span class="mut">Titles, scripts, thumbnails.</span></a><a class="st" href="#/planner"><h3>Content planner</h3><span class="mut">A week of ideas with a prompt per day.</span></a><a class="st" href="#/p/custom"><h3>Prompt builder</h3><span class="mut">Customise a prompt for any mood or platform.</span></a></div><h2 style="margin-top:28px">Browse by type</h2>${chips("")}<div class="grid">${P.slice(0,6).map(card).join("")}</div>`;
+else if(r=="lib"){const c=h[1]||"";s=`<h1>Prompt library</h1><p class="mut">Fewer prompts, more depth: each one explains the problem, how to fill it and what a result can look like.</p>${chips(c)}<div class="grid">${P.filter(p=>!c||p.g==c).map(card).join("")||"<p class=\"mut\">No prompts here yet. <a href=\"#/lib\">See all prompts</a></p>"}</div>`}
+else if(r=="p"){const p=P.find(x=>x.id==h[1]);if(!p){s="<h1>Prompt not found</h1><a href=\"#/lib\">Back to library</a>"}else{const ks=keys(tpls(p).join(" "));
+s=`<span class="tag">${G[p.g]}</span><h1 style="font-size:clamp(1.8rem,5vw,2.8rem)">${p.t}</h1><h2>The problem it solves</h2><p>${p.p}</p><div class="st row">${ks.map(fld).join("")}</div>${p.st?p.st.map(x=>out(x[0],x[1])).join(""):out("Your prompt",p.tp)}<h2 style="margin-top:28px">Example result</h2><div class="sample">${p.ex}</div><p class="mut">Illustrative sample. Output changes with the AI tool and your inputs. Always review before posting.</p>${how(ks)}`}}
+else if(r=="planner")s=planner();
+else if(r=="about")s=`<h1>About JooPad</h1><p>JooPad helps creators design content with AI, faster. It’s free, needs no account, and builds prompts in your browser from our own templates, with no AI model running on our side.</p><p>We don’t promise viral results. We help you plan hooks, scripts, captions and visuals more clearly. Built with Indian creators in mind: Hindi, Hinglish, regional languages and festival ideas.</p>`;
+else if(r=="contact")s=`<h1>Contact</h1><p>Questions or collaboration: <a href="mailto:nabhi0507@gmail.com">nabhi0507@gmail.com</a></p><a class="btn" href="#/feedback">Send feedback</a> <button class="btn alt" data-mail>Copy email address</button>`;
+else if(r=="feedback")s=`<h1>Feedback</h1><p>Tell us which prompt helped, which failed, or what you want next.</p><div class="st"><label>Type<select id="ft"><option>Idea</option><option>Problem</option><option>Prompt request</option></select></label><label>Your message<textarea id="fm"></textarea></label><button class="btn" id="fs">Send by email</button><p class="mut">This opens your email app. No mail app? Write to nabhi0507@gmail.com or <button class="btn alt" data-mail>copy the address</button>. Nothing is stored on this site.</p></div>`;
+else if(r=="privacy")s=`<h1>Privacy policy</h1><p>No accounts, no sign-up. What you type into forms stays in your browser and isn’t sent to us. We save your entries in your browser’s local storage so they’re there next visit; you can clear them from the footer link. We don’t use cookies or run analytics on this page. Fonts load from Google Fonts. If you email us, we get your address and message. Pasting a prompt into an AI tool is covered by that tool’s own policy.</p>`;
+else if(r=="terms")s=`<h1>Terms of use</h1><p>JooPad is free for personal and commercial use. Prompts are provided as-is, with no guarantee of results, views, income or accuracy. Check AI output before you publish. You are responsible for your content and for following each platform’s rules and applicable law, including copyright. Don’t use prompts to deceive or harm others.</p>`;
+if(!s)s='<h1>Page not found</h1><p><a href="#/">Go home</a> or <a href="#/lib">browse the library</a>.</p>';app.innerHTML=s;upd();app.querySelectorAll("[data-t]").forEach(e=>e.dataset.t&&0)}
+function span(){app.querySelectorAll("[data-t]").forEach(e=>e.textContent=fill(e.dataset.t))}
+const _u=upd;upd=function(){_u();span();app.querySelectorAll("a[data-ai]").forEach(a=>{const u=a.dataset.ai;if(u!="gem"){const o=app.querySelector(`[data-o="${a.dataset.i}"]`);a.href=u+encodeURIComponent(o?o.value:"")}})};
+app.addEventListener("input",e=>{const k=e.target.dataset.k;if(k){V[k]=e.target.value;upd();try{localStorage.setItem("joopad",JSON.stringify(V))}catch(x){}}});
+app.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.copy!=null){const a=app.querySelector(`[data-o="${t.dataset.copy}"]`);a.select();(navigator.clipboard?navigator.clipboard.writeText(a.value):Promise.reject()).catch(()=>document.execCommand("copy"));t.textContent="Copied ✓";burst(t);setTimeout(()=>t.textContent="Copy",1500)}
+const ab=t.closest("[data-ai]");if(ab){const v=app.querySelector(`[data-o="${ab.dataset.i}"]`).value,u=ab.dataset.ai;try{navigator.clipboard.writeText(v).catch(()=>{})}catch(x){}if(u=="gem"){const o=ab.innerHTML;ab.innerHTML=IC.gem+"Copied, paste it in Gemini";setTimeout(()=>ab.innerHTML=o,2500)}}
+if(t.dataset.wa!=null){window.open("https://wa.me/?text="+encodeURIComponent(app.querySelector(`[data-o="${t.dataset.wa}"]`).value),"_blank","noopener")}
+if(t.dataset.mail!=null){const m="nabhi0507@gmail.com";(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(()=>{});t.textContent="Copied ✓"}
+if(t.id=="go"){V.topic=document.getElementById("q").value;V.lang=document.getElementById("ql").value;location.hash="#/p/reels-kit"}
+if(t.id=="fs"){location.href="mailto:nabhi0507@gmail.com?subject="+encodeURIComponent("JooPad: "+document.getElementById("ft").value)+"&body="+encodeURIComponent(document.getElementById("fm").value)}});
+document.addEventListener("click",e=>{if(e.target.id=="clr"){e.preventDefault();try{localStorage.removeItem("joopad")}catch(x){}Object.keys(V).forEach(k=>delete V[k]);route()}});
+document.getElementById("nav").innerHTML=`<a class="logo" href="#/">JooPad</a>`+[["lib/reels","Reels"],["lib/yt","YouTube"],["planner","Planner"],["p/custom","Builder"],["lib/images","Images"],["lib","Library"],["about","About"],["feedback","Feedback"]].map(x=>`<a href="#/${x[0]}">${x[1]}</a>`).join("");
+document.getElementById("nav").insertAdjacentHTML("beforeend",`<a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/contact">Contact</a>`);
+const T=["Hooks","Scripts","Captions","CTAs","Thumbnails","Hinglish","Festival ideas","Faceless","Local business"].map(x=>`<span>${x} ✦</span>`).join("");
+const IC={ig:`<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#fa7e1e"/><stop offset=".7" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="7" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg>`,
+yt:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#f00"/><path d="M10 8.7v6.6l5.7-3.3z" fill="#fff"/></svg>`,
+fb:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.2 21v-7h2.4l.4-2.8h-2.8V9.4c0-.8.3-1.4 1.5-1.4H16V5.5c-.3 0-1.1-.1-2.1-.1-2.2 0-3.6 1.3-3.6 3.7v2.1H8V14h2.3v7z" fill="#fff"/></svg>`,
+gpt:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#10a37f"/><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="8.5" y="5" width="7" height="14" rx="3.5"/><rect x="8.5" y="5" width="7" height="14" rx="3.5" transform="rotate(60 12 12)"/><rect x="8.5" y="5" width="7" height="14" rx="3.5" transform="rotate(120 12 12)"/></g></svg>`,
+gem:`<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".55" stop-color="#9b72cb"/><stop offset="1" stop-color="#d96570"/></linearGradient></defs><path d="M12 1.5C12.7 7.6 16.4 11.3 22.5 12 16.4 12.7 12.7 16.4 12 22.5 11.3 16.4 7.6 12.7 1.5 12 7.6 11.3 11.3 7.6 12 1.5Z" fill="url(#gmg)"/></svg>`,
+cl:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke="#d97757" stroke-width="2.6" stroke-linecap="round"/></svg>`};
+const AI=[["gpt","ChatGPT","https://chatgpt.com"],["gem","Gemini","https://gemini.google.com"],["cl","Claude","https://claude.ai"]];
+const plat=()=>`<h3>Made for creators on</h3><div class="logos">${[["ig","Instagram"],["yt","YouTube"],["fb","Facebook"]].map(x=>`<span class="lg">${IC[x[0]]}${x[1]}</span>`).join("")}</div>`;
+const tools=()=>`<h3>Copy here, paste into your AI tool</h3><div class="logos">${AI.map(x=>`<a class="lg" href="${x[2]}" target="_blank" rel="noopener">${IC[x[0]]}${x[1]}</a>`).join("")}</div>`;
+const AQ=[["gpt","ChatGPT","https://chatgpt.com/?q="],["cl","Claude","https://claude.ai/new?q="],["gem","Gemini","gem"],["pp","Perplexity","https://www.perplexity.ai/search?q="],["cp","Copilot","https://copilot.microsoft.com/?q="]];
+IC.pp=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#20808d"/><path d="M12 5v14M7 8l5 4 5-4M7 16l5-4 5 4" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`;
+IC.cp=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f6cbd"/><path d="M16.5 8.5a5 5 0 1 0 0 7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const ai=i=>`<div class="ai"><span class="tag">Open in (prompt is copied too):</span>${AQ.map(x=>`<a class="lg" target="_blank" rel="noopener" href="${x[2]=="gem"?"https://gemini.google.com/app":x[2]}" data-ai="${x[2]}" data-i="${i}">${IC[x[0]]}${x[1]}</a>`).join("")}</div>`;
+const RM=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function burst(b){if(RM())return;const r=b.getBoundingClientRect(),c=["#ff4fa3","#ff8a3d","#5ce1b9","#b79cff"];for(let i=0;i<14;i++){const e=document.createElement("i"),a=Math.PI*2*i/14,d=40+Math.random()*40;e.className="burst";e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${c[i%4]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),800)}}
+const W=["hook","caption","script","thumbnail","CTA"];let wi=0;
+setInterval(()=>{const e=document.getElementById("rot");if(!e||RM())return;e.classList.add("sw");setTimeout(()=>{wi=(wi+1)%W.length;e.textContent=W[wi];e.classList.remove("sw")},250)},2200);
+let first=true;const _r=route;route=function(){_r();const h=app.querySelector("h1"),r=location.hash.slice(2).split("/")[0]||"home",b="JooPad – free prompt workflows for creators";document.title=h&&r!="home"?h.textContent+" | JooPad":b;if(h&&!first){h.tabIndex=-1;h.focus({preventScroll:true})}first=false};
+window.addEventListener("hashchange",route);route();
+</script></body></html>
